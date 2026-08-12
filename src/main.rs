@@ -1,5 +1,7 @@
 // https://i3wm.org/docs/i3bar-protocol.html
 
+#![allow(dead_code)]
+
 use chrono::Local;
 use std::io;
 use std::io::Write;
@@ -7,11 +9,80 @@ use std::thread;
 use std::time::Duration;
 use sysinfo::System;
 
-const BG: &str = "#111111";
+const GB: f64 = 1024. * 1024. * 1024.;
+
 const FG: &str = "#777777";
 const OK: &str = "#008800";
 const WARN: &str = "#888800";
 const ERR: &str = "#880000";
+
+fn disk(_sys: &sysinfo::System) {
+    let disks = sysinfo::Disks::new_with_refreshed_list();
+    for disk in &disks {
+        let mount = disk.mount_point().to_str().unwrap(); //display();
+        let total = disk.total_space() as f64 / GB;
+        let avail = disk.available_space() as f64 / GB;
+        let rate = 100. - avail / total * 100.;
+        println!(
+            r#"{{"full_text":"{mount}:{avail:.1}:{rate:.0}%","short_text":"{mount}:{avail:.1}","color":"{}"}},"#,
+            if rate > 50. {
+                ERR
+            } else if rate > 20. {
+                WARN
+            } else {
+                FG
+            }
+        )
+    }
+}
+
+fn cpu(sys: &sysinfo::System) {
+    for cpu in sys.cpus() {
+        let usage = cpu.cpu_usage();
+        println!(
+            r#"{{"full_text":"{usage:.0}%","color":"{}"}},"#,
+            if usage > 70. {
+                ERR
+            } else if usage > 50. {
+                WARN
+            } else {
+                FG
+            }
+        );
+    }
+}
+
+fn memory(sys: &sysinfo::System) {
+    let total = sys.total_memory() as f64 / 1024. / 1024. / 1024.;
+    let used = sys.used_memory() as f64 / 1024. / 1024. / 1024.;
+    let free = sys.free_memory() as f64 / 1024. / 1024. / 1024.;
+    let rate = free / total * 100.;
+
+    println!(
+        r#"{{"full_text":" M:{used:.1}/{free:.1} ","short_text":"M:{used:.1}","color":"{}"}},"#,
+        if rate < 15. {
+            ERR
+        } else if rate < 20. {
+            WARN
+        } else {
+            OK
+        }
+    );
+}
+
+fn clock(_sys: &sysinfo::System) {
+    let now = Local::now();
+    let day = now.format("%d %a").to_string();
+    let time = now.format("%H:%M").to_string();
+    println!(
+        r#"{{"full_text":" {day} ","short_text":"","color":"{}","separator":false,"separator_block_width":0}},"#,
+        "#008888"
+    );
+    println!(
+        r#"{{"full_text":" {time} ","short_text":"{time}","color":"{}"}}"#,
+        "#00AA88"
+    );
+}
 
 fn main() {
     println!(r#"{{"version":1}}["#);
@@ -20,39 +91,13 @@ fn main() {
     loop {
         println!(r#"["#);
 
-        // memory
-        sys.refresh_memory();
-        let total = sys.total_memory() as f64 / 1024. / 1024. / 1024.;
-        let used = sys.used_memory() as f64 / 1024. / 1024. / 1024.;
-        let free = sys.free_memory() as f64 / 1024. / 1024. / 1024.;
-        let memrate = free / total * 100.;
+        sys.refresh_all();
 
-        println!(
-            r#"{{"full_text":" M:{used:.1}/{free:.1} ","short_text":"M:{used:.1}","color":"{}","background":"{}"}},"#,
-            if memrate > 20. {
-                OK
-            } else if memrate > 15. {
-                WARN
-            } else {
-                ERR
-            },
-            BG
-        );
+        disk(&sys);
+        cpu(&sys);
+        memory(&sys);
+        clock(&sys);
 
-        // clock
-        let now = Local::now();
-        let day = now.format("%d %a").to_string();
-        let time = now.format("%H:%M").to_string();
-        println!(
-            r#"{{"full_text":" {day} ","short_text":"","color":"{}","background":"{}","separator":false,"separator_block_width":0}},"#,
-            "#008888", BG
-        );
-        println!(
-            r#"{{"full_text":" {time} ","short_text":"{time}","color":"{}","background":"{}"}}"#,
-            "#00AA88", BG
-        );
-
-        // finish
         println!(r#"],"#);
         io::stdout().flush().unwrap();
         thread::sleep(Duration::from_secs(1));
