@@ -1,0 +1,51 @@
+{
+    "files.exclude": {
+        "doc/html": true, "**/node_modules": true,
+    },
+    "files.watcherExclude": {
+        "ref/**": true,
+    },
+    "files.associations": {
+    },
+
+    // editor
+    "files.eol": "\n",
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+    "editor.rulers": [80],
+    "editor.lineNumbers": "on",
+    "explorer.autoReveal": false,
+    "terminal.integrated.copyOnSelection": true,
+    "editor.formatOnSave": false,
+    "workbench.tree.indent": 24,
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 2222,
+    "auto-tab-closer.delayMs": 5555,
+    "auto-tab-closer.numLeftTabs": 5,
+    "auto-tab-closer.numMaxTabs": 5,
+    // "git.enabled": false,
+
+    // Rust
+    "rust-analyzer.checkOnSave"          : false,
+    "rust-analyzer.check.allTargets"     : false,
+    "[rust]": { "editor.defaultFormatter": "rust-lang.rust-analyzer" },
+    "rust-analyzer.cargo.target"         : "x86_64-unknown-linux-gnu",
+    "rust-analyzer.cargo.features"       : ["pc","i5","x86_64","linux"],
+    "[rust]": { "editor.defaultFormatter": "rust-lang.rust-analyzer",
+                    "editor.formatOnSave": true},
+
+    // MinGW/MSYS2
+    "terminal.integrated.defaultProfile.windows": "UCRT64",
+    "terminal.integrated.profiles.windows": {
+        "UCRT64": {
+            "path": "C:\\msys64\\usr\\bin\\bash.exe",
+            "args": ["--login","-i"],
+            "env": {
+            "MSYSTEM": "UCRT64",
+            "CHERE_INVOKING": "1",
+    }}}
+}
+

@@ -1,0 +1,4 @@
+git make curl fzf
+code meld
+i3 i3lock i3status
+lldb
