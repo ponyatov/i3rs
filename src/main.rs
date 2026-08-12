@@ -16,9 +16,16 @@ const OK: &str = "#008800";
 const WARN: &str = "#888800";
 const ERR: &str = "#880000";
 
-fn disk(_sys: &sysinfo::System) {
-    let disks = sysinfo::Disks::new_with_refreshed_list();
-    for disk in &disks {
+fn net(nets: &mut sysinfo::Networks) {
+    nets.refresh(true);
+    for (iface, _data) in nets.iter() {
+        println!(r#"{{"full_text":"{iface}","color":"{FG}"}},"#);
+    }
+}
+
+fn disk(disks: &mut sysinfo::Disks) {
+    disks.refresh(true);
+    for disk in disks.iter() {
         let mount = disk.mount_point().to_str().unwrap(); //display();
         let total = disk.total_space() as f64 / GB;
         let avail = disk.available_space() as f64 / GB;
@@ -53,9 +60,9 @@ fn cpu(sys: &sysinfo::System) {
 }
 
 fn memory(sys: &sysinfo::System) {
-    let total = sys.total_memory() as f64 / 1024. / 1024. / 1024.;
-    let used = sys.used_memory() as f64 / 1024. / 1024. / 1024.;
-    let free = sys.free_memory() as f64 / 1024. / 1024. / 1024.;
+    let total = sys.total_memory() as f64 / GB;
+    let used = sys.used_memory() as f64 / GB;
+    let free = sys.free_memory() as f64 / GB;
     let rate = free / total * 100.;
 
     println!(
@@ -66,6 +73,23 @@ fn memory(sys: &sysinfo::System) {
             WARN
         } else {
             OK
+        }
+    );
+}
+
+fn swap(sys: &sysinfo::System) {
+    let swap = sys.used_swap() as f64 / GB;
+    let swall = sys.total_swap() as f64 / GB;
+    let rate = swap / swall * 100.;
+
+    println!(
+        r#"{{"full_text":" S:{swap:.1}/{swall:.1} ","short_text":"S:{swap:.1}","color":"{}"}},"#,
+        if rate > 50. {
+            ERR
+        } else if rate > 20. {
+            WARN
+        } else {
+            FG
         }
     );
 }
@@ -87,15 +111,19 @@ fn clock(_sys: &sysinfo::System) {
 fn main() {
     println!(r#"{{"version":1}}["#);
     let mut sys = System::new_all();
+    let mut disks = sysinfo::Disks::new_with_refreshed_list();
+    let mut nets = sysinfo::Networks::new_with_refreshed_list();
 
     loop {
         println!(r#"["#);
 
         sys.refresh_all();
 
-        disk(&sys);
+        net(&mut nets);
+        disk(&mut disks);
         cpu(&sys);
         memory(&sys);
+        swap(&sys);
         clock(&sys);
 
         println!(r#"],"#);
