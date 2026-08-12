@@ -11,6 +11,10 @@ all:
 run:
 	cargo run
 
+# doc
+.PHONY: sync
+sync:
+
 # install
 .PHONY: install update
 install: $(CARGO)
@@ -21,3 +25,4 @@ update:
 
 $(CARGO):
 	curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+	cargo install cargo-watch

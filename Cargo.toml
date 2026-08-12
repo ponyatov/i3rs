@@ -9,6 +9,7 @@ description = "i3wm extensions in Rust"
 keywords    = ["i3wm", "status-bar"]
 
 [dependencies]
+chrono = "0.4"
 
 # [dependencies]
 # # Сериализация JSON для протокола i3bar

@@ -6,6 +6,7 @@
         "ref/**": true,
     },
     "files.associations": {
+        ".i3/config": "properties", ".i3/ws.?": "jsonc"
     },
 
     // editor
@@ -31,7 +32,6 @@
     // Rust
     "rust-analyzer.checkOnSave"          : false,
     "rust-analyzer.check.allTargets"     : false,
-    "[rust]": { "editor.defaultFormatter": "rust-lang.rust-analyzer" },
     "rust-analyzer.cargo.target"         : "x86_64-unknown-linux-gnu",
     "rust-analyzer.cargo.features"       : ["pc","i5","x86_64","linux"],
     "[rust]": { "editor.defaultFormatter": "rust-lang.rust-analyzer",
@@ -48,4 +48,3 @@
             "CHERE_INVOKING": "1",
     }}}
 }
-
