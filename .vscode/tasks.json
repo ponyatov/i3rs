@@ -5,7 +5,7 @@
             "label"          : "cargo: watch",
             "type"           : "shell",
             "command"        : "cargo",
-            "args"           : ["watch","-x","run -p ${workspaceFolderBasename}"],
+            "args"           : ["watch","-x","build -p ${workspaceFolderBasename}"],
             "options"        : {"cwd": "${workspaceFolder}"},
             "problemMatcher" : ["$rustc"],
             "group"          : {"kind": "build", "isDefault": true },
