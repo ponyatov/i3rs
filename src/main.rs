@@ -1,6 +1,7 @@
 // https://i3wm.org/docs/i3bar-protocol.html
 
 #![allow(dead_code)]
+#![allow(unused_imports)]
 
 use chrono::Local;
 use std::io;
@@ -10,16 +11,33 @@ use std::time::Duration;
 use sysinfo::System;
 
 const GB: f64 = 1024. * 1024. * 1024.;
+const NOSEP: &str = r#""separator":false,"separator_block_width":0"#;
 
-const FG: &str = "#777777";
-const OK: &str = "#008800";
-const WARN: &str = "#888800";
-const ERR: &str = "#880000";
+mod config;
 
-fn net(nets: &mut sysinfo::Networks) {
-    nets.refresh(true);
-    for (iface, _data) in nets.iter() {
-        println!(r#"{{"full_text":"{iface}","color":"{FG}"}},"#);
+use pree::{Interface, interface};
+
+fn net(_nets: &mut sysinfo::Networks) {
+    let ifaces = pree::list_interfaces().unwrap();
+    // dbg!(&ifaces);
+    // std::process::exit(0);
+    for iface in ifaces {
+        dbg!(&iface);
+        let name = iface.name;
+        // match iface.typ {
+        //     pree::InterfaceType::Ethernet => {
+        println!(
+            r#"{{"full_text":"{name}","color":"{}"}},"#,
+            config::color::OK
+        );
+        //     }
+        //     pree::InterfaceType::Wireless => {
+        //         println!(
+        //             r#"{{"full_text":"W:{name}","color":"{}"}},"#,
+        //             config::color::FG
+        //         );
+        //     }
+        // }
     }
 }
 
@@ -32,12 +50,12 @@ fn disk(disks: &mut sysinfo::Disks) {
         let rate = 100. - avail / total * 100.;
         println!(
             r#"{{"full_text":"{mount}:{avail:.1}:{rate:.0}%","short_text":"{mount}:{avail:.1}","color":"{}"}},"#,
-            if rate > 50. {
-                ERR
-            } else if rate > 20. {
-                WARN
+            if rate > config::disk::ERR {
+                config::color::ERR
+            } else if rate > config::disk::WARN {
+                config::color::WARN
             } else {
-                FG
+                config::color::FG
             }
         )
     }
@@ -48,12 +66,12 @@ fn cpu(sys: &sysinfo::System) {
         let usage = cpu.cpu_usage();
         println!(
             r#"{{"full_text":"{usage:.0}%","color":"{}"}},"#,
-            if usage > 70. {
-                ERR
-            } else if usage > 50. {
-                WARN
+            if usage > config::cpu::ERR {
+                config::color::ERR
+            } else if usage > config::cpu::WARN {
+                config::color::WARN
             } else {
-                FG
+                config::color::FG
             }
         );
     }
@@ -66,13 +84,13 @@ fn memory(sys: &sysinfo::System) {
     let rate = free / total * 100.;
 
     println!(
-        r#"{{"full_text":" M:{used:.1}/{free:.1} ","short_text":"M:{used:.1}","color":"{}"}},"#,
+        r#"{{"full_text":" M:{used:.1}/{free:.1} ","short_text":"M:{used:.1}","color":"{}",{NOSEP}}},"#,
         if rate < 15. {
-            ERR
+            config::color::ERR
         } else if rate < 20. {
-            WARN
+            config::color::WARN
         } else {
-            OK
+            config::color::OK
         }
     );
 }
@@ -82,14 +100,16 @@ fn swap(sys: &sysinfo::System) {
     let swall = sys.total_swap() as f64 / GB;
     let rate = swap / swall * 100.;
 
+    // stress-ng --vm 1 --vm-bytes 10G --timeout 1s
+    // sudo swapoff -a ; sudo swapon -a
     println!(
         r#"{{"full_text":" S:{swap:.1}/{swall:.1} ","short_text":"S:{swap:.1}","color":"{}"}},"#,
-        if rate > 50. {
-            ERR
-        } else if rate > 20. {
-            WARN
+        if rate > config::swap::ERR {
+            config::color::ERR
+        } else if rate > config::swap::WARN {
+            config::color::WARN
         } else {
-            FG
+            config::color::FG
         }
     );
 }
@@ -99,7 +119,7 @@ fn clock(_sys: &sysinfo::System) {
     let day = now.format("%d %a").to_string();
     let time = now.format("%H:%M").to_string();
     println!(
-        r#"{{"full_text":" {day} ","short_text":"","color":"{}","separator":false,"separator_block_width":0}},"#,
+        r#"{{"full_text":" {day} ","short_text":"","color":"{}",{NOSEP}}},"#,
         "#008888"
     );
     println!(

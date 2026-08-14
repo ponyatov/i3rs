@@ -10,6 +10,7 @@ keywords    = ["i3wm", "status-bar"]
 
 [dependencies]
 chrono = "0.4"
+pree = "1.0"
 sysinfo = "0.39"
 
 # [dependencies]

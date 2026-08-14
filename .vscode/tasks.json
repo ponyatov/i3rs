@@ -2,7 +2,7 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label"          : "cargo: watch",
+            "label"          : "cargo: watch:build",
             "type"           : "shell",
             "command"        : "cargo",
             "args"           : ["watch","-x","build -p ${workspaceFolderBasename}"],
@@ -10,6 +10,16 @@
             "problemMatcher" : ["$rustc"],
             "group"          : {"kind": "build", "isDefault": true },
             "presentation"   : {"showReuseMessage": true, "focus": true, "reveal": "silent", "close": false}
-        }
+        },
+        {
+            "label"          : "cargo: watch:run",
+            "type"           : "shell",
+            "command"        : "cargo",
+            "args"           : ["watch","-x","run -p ${workspaceFolderBasename}"],
+            "options"        : {"cwd": "${workspaceFolder}"},
+            "problemMatcher" : ["$rustc"],
+            "group"          : {"kind": "build", "isDefault": true },
+            "presentation"   : {"showReuseMessage": true, "focus": true, "reveal": "silent", "close": false}
+        },
     ]
 }
