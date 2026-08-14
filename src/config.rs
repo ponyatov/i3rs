@@ -28,3 +28,6 @@ macro_rules! rate {
 rate!(disk, 50, 20, f64);
 rate!(cpu, 70, 50, f32);
 rate!(swap, 5, 1, f64);
+
+pub const GB: f64 = 1024. * 1024. * 1024.;
+pub const NOSEP: &str = r#""separator":false,"separator_block_width":0"#;

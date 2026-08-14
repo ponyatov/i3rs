@@ -10,12 +10,12 @@ keywords    = ["i3wm", "status-bar"]
 
 [dependencies]
 chrono = "0.4"
-pnet = "0.35"
 sysinfo = "0.39"
 
-# # Сборка статического бинарника
-# [profile.release]
-# lto = true
-# codegen-units = 1
-# opt-level = 3
-# strip = true
+[profile.release]
+lto = true
+codegen-units = 1
+# opt-level = 3 # Optimize for speed
+opt-level = "z"  # Optimize for size
+strip = true
+panic = "abort"
