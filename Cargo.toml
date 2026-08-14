@@ -10,44 +10,8 @@ keywords    = ["i3wm", "status-bar"]
 
 [dependencies]
 chrono = "0.4"
-pree = "1.0"
+pnet = "0.35"
 sysinfo = "0.39"
-
-# [dependencies]
-# # Сериализация JSON для протокола i3bar
-# serde = { version = "1.0", features = ["derive"] }
-# serde_json = "1.0"
-
-# # Работа с датой и временем
-# chrono = "0.4"
-
-# # Системная информация (CPU, RAM, диски)
-# sysinfo = "0.32"
-
-# # HTTP-клиент для погоды и других сетевых запросов
-# reqwest = { version = "0.12", features = ["blocking", "json"] }
-
-# # Парсинг аргументов командной строки
-# clap = { version = "4.5", features = ["derive"] }
-
-# # Конфигурация через TOML-файлы
-# toml = "0.8"
-
-# # Логирование для отладки
-# env_logger = "0.11"
-# log = "0.4"
-
-# # Работа с сигналами Unix
-# signal-hook = "0.3"
-
-# # Цвета в терминале (для отладки)
-# colored = "2.1"
-
-# # Для асинхронных операций (опционально, для будущих фич)
-# tokio = { version = "1.39", features = ["full"], optional = true }
-
-# # XCB для прямого взаимодействия с X11
-# xcb = { version = "1.0", features = ["xkb"] }
 
 # # Сборка статического бинарника
 # [profile.release]
@@ -55,11 +19,3 @@ sysinfo = "0.39"
 # codegen-units = 1
 # opt-level = 3
 # strip = true
-
-# [features]
-# default = ["blocking"]
-# blocking = []
-# async = ["tokio", "reqwest?/json"]
-
-# [badges]
-# github = { repository = "ponyatov/i3rs" }

@@ -15,29 +15,19 @@ const NOSEP: &str = r#""separator":false,"separator_block_width":0"#;
 
 mod config;
 
-use pree::{Interface, interface};
+mod net;
 
-fn net(_nets: &mut sysinfo::Networks) {
-    let ifaces = pree::list_interfaces().unwrap();
-    // dbg!(&ifaces);
-    // std::process::exit(0);
-    for iface in ifaces {
-        dbg!(&iface);
-        let name = iface.name;
-        // match iface.typ {
-        //     pree::InterfaceType::Ethernet => {
-        println!(
-            r#"{{"full_text":"{name}","color":"{}"}},"#,
-            config::color::OK
-        );
-        //     }
-        //     pree::InterfaceType::Wireless => {
-        //         println!(
-        //             r#"{{"full_text":"W:{name}","color":"{}"}},"#,
-        //             config::color::FG
-        //         );
-        //     }
-        // }
+fn net() {
+    let interfaces = pnet::datalink::interfaces();
+    for iface in interfaces.iter() {
+        let name = &iface.name;
+        let typ = net::NetType::typ(iface);
+        let icon = net::NetType::icon(&typ);
+        let color = net::NetType::color(&typ);
+        match typ {
+            net::NetType::LOOPBACK => continue,
+            _ => println!(r#"{{"full_text":" {icon} {name} ","color":"{color}"}},"#),
+        }
     }
 }
 
@@ -132,14 +122,13 @@ fn main() {
     println!(r#"{{"version":1}}["#);
     let mut sys = System::new_all();
     let mut disks = sysinfo::Disks::new_with_refreshed_list();
-    let mut nets = sysinfo::Networks::new_with_refreshed_list();
 
     loop {
         println!(r#"["#);
 
         sys.refresh_all();
 
-        net(&mut nets);
+        net();
         disk(&mut disks);
         cpu(&sys);
         memory(&sys);
