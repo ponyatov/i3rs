@@ -74,7 +74,7 @@ rate!(disk, 70, 50, f64);
 
 rate!(cpu, 55, 22, f32);
 rate!(swap, 5, 1, f64);
-rate!(thermal, 60, 40, f32);
+rate!(thermal, 60, 50, f32);
 
 pub const GB: f64 = 1024. * 1024. * 1024.;
 pub const NOSEP: &str = r#""separator":false,"separator_block_width":0"#;
