@@ -19,3 +19,8 @@ codegen-units = 1
 opt-level = "z"  # Optimize for size
 strip = true
 panic = "abort"
+
+# hostname-specific build (colors)
+[features]
+mas = []
+galin = []

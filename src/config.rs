@@ -1,13 +1,55 @@
+#[cfg(feature = "galin")]
 /// coloring
 pub mod color {
     /// uncolored foreground
-    pub const FG: &str = "#777777";
+    pub const FG: &str = "#888888";
     /// ok status coloring
     pub const OK: &str = "#008800";
     /// warning coloring
     pub const WARN: &str = "#888800";
     /// error coloring
     pub const ERR: &str = "#AA0000";
+}
+
+#[cfg(feature = "mas")]
+/// coloring
+pub mod color {
+    /// uncolored foreground
+    pub const FG: &str = "#CCCCCC";
+    /// ok status coloring
+    pub const OK: &str = "#00CC00";
+    /// warning coloring
+    pub const WARN: &str = "#CCCC00";
+    /// error coloring
+    pub const ERR: &str = "#FF0000";
+}
+
+#[cfg(feature = "galin")]
+pub mod clock {
+    pub const DATE: &str = "#008888";
+    pub const TIME: &str = "#00AA88";
+}
+
+#[cfg(feature = "mas")]
+pub mod clock {
+    pub const DATE: &str = "#00CCCC";
+    pub const TIME: &str = "#00FFAA";
+}
+
+#[cfg(feature = "galin")]
+pub mod net {
+    pub const LOOPBACK: &str = "#123456";
+    pub const ETH: &str = "#008800";
+    pub const WIFI: &str = "#008888";
+    pub const OTHER: &str = "#777777";
+}
+
+#[cfg(feature = "mas")]
+pub mod net {
+    pub const LOOPBACK: &str = "#123456";
+    pub const ETH: &str = "#00CC00";
+    pub const WIFI: &str = "#00CCCC";
+    pub const OTHER: &str = "#CCCCCC";
 }
 
 /// resource usage rates
@@ -25,9 +67,14 @@ macro_rules! rate {
     };
 }
 
+#[cfg(feature = "galin")]
 rate!(disk, 50, 20, f64);
-rate!(cpu, 70, 50, f32);
+#[cfg(feature = "mas")]
+rate!(disk, 70, 50, f64);
+
+rate!(cpu, 55, 22, f32);
 rate!(swap, 5, 1, f64);
+rate!(thermal, 60, 40, f32);
 
 pub const GB: f64 = 1024. * 1024. * 1024.;
 pub const NOSEP: &str = r#""separator":false,"separator_block_width":0"#;

@@ -10,10 +10,10 @@ pub fn clock(_sys: &sysinfo::System) {
     let time = now.format("%H:%M").to_string();
     println!(
         r#"{{"full_text":" {day} ","short_text":"","color":"{}",{NOSEP}}},"#,
-        "#008888"
+        config::clock::DATE
     );
     println!(
         r#"{{"full_text":" {time} ","short_text":"{time}","color":"{}"}}"#,
-        "#00AA88"
+        config::clock::TIME
     );
 }

@@ -12,13 +12,6 @@ pub mod icon {
     pub const OTHER: &'static str = "?";
 }
 
-pub mod color {
-    pub const LOOPBACK: &str = "#123456";
-    pub const ETH: &str = "#008800";
-    pub const WIFI: &str = "#008888";
-    pub const OTHER: &str = "#777777";
-}
-
 impl NetType {
     pub fn typ(name: &str) -> NetType {
         if name.starts_with("lo") {
@@ -46,15 +39,17 @@ impl NetType {
 
     pub fn color(&self) -> &'static str {
         match self {
-            NetType::LOOPBACK => color::LOOPBACK,
-            NetType::ETH => color::ETH,
-            NetType::WIFI => color::WIFI,
-            NetType::OTHER => color::OTHER,
+            NetType::LOOPBACK => config::net::LOOPBACK,
+            NetType::ETH => config::net::ETH,
+            NetType::WIFI => config::net::WIFI,
+            NetType::OTHER => config::net::OTHER,
         }
     }
 }
 
 use std::fs;
+
+use crate::config;
 
 #[cfg(target_os = "linux")]
 pub fn is_up(name: &str) -> bool {
@@ -84,15 +79,15 @@ pub fn is_eth(name: &str) -> bool {
 pub fn net(nets: &mut sysinfo::Networks) {
     nets.refresh(true);
     for (name, _) in nets.iter() {
-        // if !is_up(name) {
-        //     continue;
-        // }
-        let typ = NetType::typ(name);
-        let icon = NetType::icon(&typ);
-        let color = NetType::color(&typ);
+        if !is_up(name) {
+            continue;
+        }
+        let tupe = NetType::typ(name);
+        let icon = NetType::icon(&tupe);
+        let color = NetType::color(&tupe);
         if is_up(name) {
-            match typ {
-                // NetType::LOOPBACK => continue,
+            match tupe {
+                NetType::LOOPBACK => continue,
                 _ => println!(r#"{{"full_text":" {icon} {name} ","color":"{color}"}},"#),
             }
         }

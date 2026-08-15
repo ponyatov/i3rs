@@ -16,6 +16,7 @@ mod cpu;
 mod disk;
 mod mem;
 mod net;
+mod thermal;
 
 fn main() {
     println!(r#"{{"version":1}}["#);
@@ -28,6 +29,7 @@ fn main() {
 
         sys.refresh_all();
 
+        thermal::thermal();
         net::net(&mut nets);
         disk::disk(&mut disks);
         cpu::cpu(&sys);
