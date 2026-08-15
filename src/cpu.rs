@@ -10,7 +10,7 @@ pub fn cpu(sys: &sysinfo::System) {
             } else if usage > config::cpu::WARN {
                 config::color::WARN
             } else {
-                config::color::FG
+                config::color::BG
             }
         );
     }

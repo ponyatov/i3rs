@@ -7,15 +7,15 @@ pub fn disk(disks: &mut sysinfo::Disks) {
         let mount = disk.mount_point().to_str().unwrap();
         let total = disk.total_space() as f64 / GB;
         let avail = disk.available_space() as f64 / GB;
-        let rate = 100. - avail / total * 100.;
+        let userate = 100. - avail / total * 100.;
         println!(
-            r#"{{"full_text":"{mount}:{avail:<3.0} {rate:>2.0}%","short_text":"{mount}:{avail:.1}","color":"{}"}},"#,
-            if rate > config::disk::ERR {
+            r#"{{"full_text":"{mount}:{avail:<3.0} {userate:>2.0}%","short_text":"{mount}:{avail:.1}","color":"{}"}},"#,
+            if userate > config::disk::ERR {
                 config::color::ERR
-            } else if rate > config::disk::WARN {
+            } else if userate > config::disk::WARN {
                 config::color::WARN
             } else {
-                config::color::FG
+                config::color::BG
             }
         )
     }

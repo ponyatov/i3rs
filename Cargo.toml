@@ -10,6 +10,7 @@ keywords    = ["i3wm", "status-bar"]
 
 [dependencies]
 chrono = "0.4"
+sensors = "0.2"
 sysinfo = "0.39"
 
 [profile.release]

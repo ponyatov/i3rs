@@ -24,7 +24,7 @@ pub fn swap(sys: &sysinfo::System) {
     let swall = sys.total_swap() as f64 / GB;
     let rate = swap / swall * 100.;
 
-    // stress-ng --vm 1 --vm-bytes 4G --timeout 1s
+    // stress-ng --vm 1 --vm-bytes 8G --timeout 1s
     // sudo swapoff -a ; sudo swapon -a
     println!(
         r#"{{"full_text":" S:{swap:.1}/{swall:.1} ","short_text":"S:{swap:.1}","color":"{}"}},"#,
@@ -32,8 +32,10 @@ pub fn swap(sys: &sysinfo::System) {
             config::color::ERR
         } else if rate > config::swap::WARN {
             config::color::WARN
+        } else if rate > 0.1 {
+            config::color::WARN
         } else {
-            config::color::FG
+            config::color::BG
         }
     );
 }

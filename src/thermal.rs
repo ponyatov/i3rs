@@ -18,13 +18,13 @@ pub fn thermal() {
             }
         }
         for temp in temps {
-            if temp > 24. && temp < 99. {
+            if temp > 0. && temp < 99. {
                 println!(
                     r#"{{"full_text":"{:>2.0}°C","color":"{}"}},"#,
                     temp,
-                    if temp > config::thermal::ERR {
+                    if temp > config::thermal::ERR as f32 {
                         config::color::ERR
-                    } else if temp > config::thermal::WARN {
+                    } else if temp > config::thermal::WARN as f32 {
                         config::color::WARN
                     } else {
                         config::color::FG

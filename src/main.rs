@@ -16,6 +16,7 @@ mod cpu;
 mod disk;
 mod mem;
 mod net;
+mod sensor;
 mod thermal;
 
 fn main() {
@@ -24,11 +25,14 @@ fn main() {
     let mut disks = sysinfo::Disks::new_with_refreshed_list();
     let mut nets = sysinfo::Networks::new_with_refreshed_list();
 
+    // sensors::sensors_init();
+
     loop {
         println!(r#"["#);
 
         sys.refresh_all();
 
+        sensor::sensor();
         thermal::thermal();
         net::net(&mut nets);
         disk::disk(&mut disks);

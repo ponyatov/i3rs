@@ -3,3 +3,4 @@ code meld
 i3 i3lock i3status
 lldb
 stress-ng
+libsensors-dev lm-sensors
