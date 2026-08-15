@@ -8,6 +8,10 @@ repository  = "https://github.com/ponyatov/i3rs"
 description = "i3wm extensions in Rust"
 keywords    = ["i3wm", "status-bar"]
 
+[[bin]]
+name = "i3bar"
+path = "src/main.rs"
+
 [dependencies]
 chrono = "0.4"
 sensors = "0.2"
