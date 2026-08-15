@@ -11,6 +11,7 @@ use sysinfo::System;
 
 mod config;
 
+mod bat;
 mod clock;
 mod cpu;
 mod disk;
@@ -25,6 +26,7 @@ fn main() {
     let mut sys = System::new_all();
     let mut disks = sysinfo::Disks::new_with_refreshed_list();
     let mut nets = sysinfo::Networks::new_with_refreshed_list();
+    let batman = battery::Manager::new().unwrap();
 
     // sensors::sensors_init();
 
@@ -41,6 +43,7 @@ fn main() {
         mem::memory(&sys);
         mem::swap(&sys);
         clock::clock(&sys);
+        bat::battery(&batman);
         keyboard::keyboard();
 
         println!(r#"],"#);

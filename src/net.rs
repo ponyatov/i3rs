@@ -7,8 +7,8 @@ pub enum NetType {
 
 pub mod icon {
     pub const LOOPBACK: &str = "↺";
-    pub const ETH: &str = "≡";
-    pub const WIFI: &str = "◇";
+    pub const ETH: &str = "🧬";
+    pub const WIFI: &str = "📡";
     pub const OTHER: &str = "?";
 }
 

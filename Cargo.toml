@@ -13,6 +13,7 @@ name = "i3bar"
 path = "src/main.rs"
 
 [dependencies]
+battery = "0.7"
 chrono = "0.4"
 sensors = "0.2"
 ssid = "0.1"
@@ -20,10 +21,10 @@ sysinfo = "0.39"
 x11 = {version="2.21.0",features = ["xlib"]}
 
 [profile.dev]
-lto = true
-codegen-units = 1
-opt-level = "z"
-strip = true
+# lto = true
+# codegen-units = 1
+# opt-level = "z"
+# strip = true
 panic = "abort"
 
 [profile.release]
