@@ -11,10 +11,10 @@ pub fn thermal() {
             .collect();
         zones.sort_by_key(|e| e.file_name());
         for zone in zones {
-            if let Ok(c) = fs::read_to_string(zone.path().join("temp")) {
-                if let Ok(v) = c.trim().parse::<f32>() {
-                    temps.push(v / 1000.0);
-                }
+            if let Ok(c) = fs::read_to_string(zone.path().join("temp"))
+                && let Ok(v) = c.trim().parse::<f32>()
+            {
+                temps.push(v / 1000.0);
             }
         }
         for temp in temps {

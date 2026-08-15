@@ -15,7 +15,9 @@ path = "src/main.rs"
 [dependencies]
 chrono = "0.4"
 sensors = "0.2"
+ssid = "0.1"
 sysinfo = "0.39"
+x11 = {version="2.21.0",features = ["xlib"]}
 
 [profile.release]
 lto = true

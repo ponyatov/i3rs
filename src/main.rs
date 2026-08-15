@@ -14,6 +14,7 @@ mod config;
 mod clock;
 mod cpu;
 mod disk;
+mod keyboard;
 mod mem;
 mod net;
 mod sensor;
@@ -40,6 +41,7 @@ fn main() {
         mem::memory(&sys);
         mem::swap(&sys);
         clock::clock(&sys);
+        keyboard::keyboard();
 
         println!(r#"],"#);
         io::stdout().flush().unwrap();

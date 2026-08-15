@@ -13,7 +13,7 @@ pub fn clock(_sys: &sysinfo::System) {
         config::clock::DATE
     );
     println!(
-        r#"{{"full_text":" {time} ","short_text":"{time}","color":"{}"}}"#,
+        r#"{{"full_text":" {time} ","short_text":"{time}","color":"{}"}},"#,
         config::clock::TIME
     );
 }

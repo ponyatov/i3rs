@@ -6,10 +6,10 @@ pub enum NetType {
 }
 
 pub mod icon {
-    pub const LOOPBACK: &'static str = "↺";
-    pub const ETH: &'static str = "≡";
-    pub const WIFI: &'static str = "◇";
-    pub const OTHER: &'static str = "?";
+    pub const LOOPBACK: &str = "↺";
+    pub const ETH: &str = "≡";
+    pub const WIFI: &str = "◇";
+    pub const OTHER: &str = "?";
 }
 
 impl NetType {
@@ -68,17 +68,17 @@ pub fn is_wifi(name: &str) -> bool {
 #[cfg(target_os = "linux")]
 pub fn is_eth(name: &str) -> bool {
     let tupe = format!("/sys/class/net/{}/type", name);
-    if let Ok(content) = fs::read_to_string(tupe) {
-        if let Ok(if_type) = content.trim().parse::<u32>() {
-            return if_type == 1 || if_type == 2; // ARPHRD_ETHER or ARPHRD_EETHER
-        }
+    if let Ok(content) = fs::read_to_string(tupe)
+        && let Ok(if_type) = content.trim().parse::<u32>()
+    {
+        return if_type == 1 || if_type == 2; // ARPHRD_ETHER or ARPHRD_EETHER
     }
     false
 }
 
 pub fn net(nets: &mut sysinfo::Networks) {
     nets.refresh(true);
-    for (name, _) in nets.iter() {
+    for name in nets.keys() {
         if !is_up(name) {
             continue;
         }
@@ -88,6 +88,13 @@ pub fn net(nets: &mut sysinfo::Networks) {
         if is_up(name) {
             match tupe {
                 NetType::LOOPBACK => continue,
+                NetType::WIFI => {
+                    if let Some(essid) = ssid::get_ssid_for_interface(name) {
+                        println!(r#"{{"full_text":" {icon} {essid} ","color":"{color}"}},"#)
+                    } else {
+                        println!(r#"{{"full_text":" {icon} {name} ","color":"{color}"}},"#)
+                    }
+                }
                 _ => println!(r#"{{"full_text":" {icon} {name} ","color":"{color}"}},"#),
             }
         }

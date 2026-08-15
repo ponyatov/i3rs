@@ -56,6 +56,12 @@ pub mod net {
     pub const OTHER: &str = "#CCCCCC";
 }
 
+pub mod keyboard {
+    pub const US: &str = "#4FC3F7";
+    pub const RU: &str = "#E57373";
+    pub const UNK: &str = "#AAAA00";
+}
+
 /// resource usage rates
 macro_rules! rate {
     ($name:ident, $err:literal, $warn:literal, $f:ty) => {
