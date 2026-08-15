@@ -10,9 +10,9 @@ pub fn keyboard() {
         xlib::XkbGetState(display, XKB_USE_CORE_KBD, &mut state);
         xlib::XCloseDisplay(display);
         let (group, color) = match state.group {
-            0 => ("🇺🇸 US ", config::keyboard::US),
-            1 => ("🇷🇺 RU ", config::keyboard::RU),
-            _ => (" 🏳️‍🌈 ?? ", config::keyboard::UNK),
+            0 => ("🇺🇸 US", config::keyboard::US),
+            1 => ("🇷🇺 RU", config::keyboard::RU),
+            _ => ("🏳️‍🌈 ??", config::keyboard::UNK),
         };
         println!(r#"{{"full_text":"{group}","color":"{color}"}}"#);
     }

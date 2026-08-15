@@ -19,11 +19,17 @@ ssid = "0.1"
 sysinfo = "0.39"
 x11 = {version="2.21.0",features = ["xlib"]}
 
+[profile.dev]
+lto = true
+codegen-units = 1
+opt-level = "z"
+strip = true
+panic = "abort"
+
 [profile.release]
 lto = true
 codegen-units = 1
-# opt-level = 3 # Optimize for speed
-opt-level = "z"  # Optimize for size
+opt-level = "z"
 strip = true
 panic = "abort"
 
