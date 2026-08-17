@@ -24,7 +24,10 @@ pub fn sensor() {
                         }
                     );
                 } else if !sub.starts_with("temp") {
-                    println!(r#"{{"full_text":"{name}:{value:.1}"}},"#);
+                    println!(
+                        r#"{{"full_text":"{name}:{value:.1}","color":"{}"}},"#,
+                        config::color::BG
+                    );
                 }
             }
         }
