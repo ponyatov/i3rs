@@ -4,3 +4,4 @@ i3 i3lock i3status
 lldb
 stress-ng
 libsensors-dev lm-sensors
+libx11-dev fonts-noto-color-emoji

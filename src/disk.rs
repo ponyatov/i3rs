@@ -9,7 +9,7 @@ pub fn disk(disks: &mut sysinfo::Disks) {
         let avail = disk.available_space() as f64 / GB;
         let userate = 100. - avail / total * 100.;
         println!(
-            r#"{{"full_text":"{mount}:{avail:<3.0} {userate:>2.0}%","short_text":"{mount}:{avail:.1}","color":"{}"}},"#,
+            r#"{{"full_text":"{mount}:{avail:.0} {userate:.0}%","short_text":"{mount}:{avail:.1}","color":"{}"}},"#,
             if userate > config::disk::ERR {
                 config::color::ERR
             } else if userate > config::disk::WARN {

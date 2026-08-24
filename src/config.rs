@@ -80,6 +80,9 @@ macro_rules! rate {
 rate!(disk, 70, 50, f64);
 rate!(cpu, 50, 22, f32);
 rate!(swap, 5, 1, f64);
+#[cfg(feature = "galin")]
+rate!(thermal, 70, 60, f64);
+#[cfg(feature = "mas")]
 rate!(thermal, 70, 65, f64);
 rate!(battery, 12, 11, f64);
 
