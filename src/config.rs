@@ -28,6 +28,21 @@ pub mod color {
     pub const ERR: &str = "#FF0000";
 }
 
+#[cfg(feature = "acer")]
+/// coloring
+pub mod color {
+    /// background
+    pub const BG: &str = "#444444";
+    /// uncolored foreground
+    pub const FG: &str = "#CCCCCC";
+    /// ok status coloring
+    pub const OK: &str = "#00CC00";
+    /// warning coloring
+    pub const WARN: &str = "#CCCC00";
+    /// error coloring
+    pub const ERR: &str = "#FF0000";
+}
+
 #[cfg(feature = "galin")]
 pub mod clock {
     pub const DATE: &str = "#008888";
@@ -35,6 +50,12 @@ pub mod clock {
 }
 
 #[cfg(feature = "mas")]
+pub mod clock {
+    pub const DATE: &str = "#00CCCC";
+    pub const TIME: &str = "#00FFAA";
+}
+
+#[cfg(feature = "acer")]
 pub mod clock {
     pub const DATE: &str = "#00CCCC";
     pub const TIME: &str = "#00FFAA";
@@ -49,6 +70,14 @@ pub mod net {
 }
 
 #[cfg(feature = "mas")]
+pub mod net {
+    pub const LOOPBACK: &str = "#123456";
+    pub const ETH: &str = "#00CC00";
+    pub const WIFI: &str = "#00CCCC";
+    pub const OTHER: &str = "#CCCCCC";
+}
+
+#[cfg(feature = "acer")]
 pub mod net {
     pub const LOOPBACK: &str = "#123456";
     pub const ETH: &str = "#00CC00";
@@ -83,6 +112,8 @@ rate!(swap, 5, 1, f64);
 #[cfg(feature = "galin")]
 rate!(thermal, 70, 60, f64);
 #[cfg(feature = "mas")]
+rate!(thermal, 70, 65, f64);
+#[cfg(feature = "acer")]
 rate!(thermal, 70, 65, f64);
 rate!(battery, 12, 11, f64);
 

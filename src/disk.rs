@@ -5,6 +5,10 @@ pub fn disk(disks: &mut sysinfo::Disks) {
     disks.refresh(true);
     for disk in disks.iter() {
         let mount = disk.mount_point().to_str().unwrap();
+        #[cfg(feature = "acer")]
+        if mount.contains("Outlin") {
+            continue;
+        }
         let total = disk.total_space() as f64 / GB;
         let avail = disk.available_space() as f64 / GB;
         let userate = 100. - avail / total * 100.;

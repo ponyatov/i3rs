@@ -4,9 +4,13 @@ pub fn sensor() {
     for chip in sensors::Sensors::new() {
         for feature in chip {
             let name = feature.get_label().unwrap();
+            #[cfg(feature = "acer")]
+            if name.starts_with("GPU") {
+                continue;
+            }
             for subfeature in feature {
                 let sub = subfeature.name();
-                let value = subfeature.get_value().unwrap();
+                let value = subfeature.get_value().unwrap_or(0.0);
                 if value > 0.
                     && value < 99.
                     && !sub.ends_with("_max")
